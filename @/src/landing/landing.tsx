@@ -1,6 +1,4 @@
 import {motion} from "framer-motion"
-import login from "../login/Login"
-import register from "../register/register"
 import {useNavigate} from "react-router-dom"
 import logo from ".././assets/seedling-svgrepo-com.svg"
 
