@@ -18,7 +18,7 @@ const [data,setData]=useState<string>("");
 
 async function register(){
     try{
-         const response = await axios.post("http://localhost:3000/api/register",
+         const response = await axios.post("https://crop-ecommerce-backend.onrender.com/api/register",
             {name,
              email,
              password,
