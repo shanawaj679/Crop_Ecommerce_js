@@ -1,5 +1,6 @@
 import {motion} from "framer-motion"
 import login from "../login/Login"
+import register from "../register/register"
 import {useNavigate} from "react-router-dom"
 import logo from ".././assets/seedling-svgrepo-com.svg"
 
@@ -58,7 +59,7 @@ function Landing(){
     type="button"
     className="cursor-pointer rounded-xl bg-green-600 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-green-900 hover:shadow-md active:scale-[0.98] active:bg-green-700 focus:outline-none focus:ring-4 focus:ring-green-500/30"
      
-     onClick={() => navigate("/login")}
+     onClick={() => navigate("/register")}
     
  >
     Sign in
