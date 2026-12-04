@@ -74,7 +74,7 @@ function Register(){
 
   <div className="m-5 ">
 
-    <button type="submit" className="w-full h-[3vh] bg-green-500 rounded shadow-2xl hover:shadow-fuchsia-600 active:scale-90 transition-transform">Creat Account</button>
+    <button type="submit" className="w-full h-[3vh] bg-green-500 rounded shadow-2xl hover:shadow-fuchsia-600 active:scale-90 transition-transform" onClick={create_account}>Creat Account</button>
 
     </div> 
 
