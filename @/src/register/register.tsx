@@ -1,187 +1,93 @@
-import {motion} from "framer-motion"
-import axios from "axios";
+import {useNavigate} from "react-router-dom"
 import {useState} from "react";
-
+import axios from "axios"
 
 function Register(){
 
-    
+  const [name,setname]=useState<string>("");
+    const [email,setemail]=useState<string>("");
+      const [password,setpassword]=useState<string>("");
+        const [confirmpassword,setconfirmpassword]=useState<string>("");
+          const [role,setrole]=useState<string>("");
+            const [data,setdata]=useState<string>("");
 
-const [name,setName]=useState<string>("");
-const [email,setEmail]=useState<string>("");
-const [password,setPassword]=useState<string>("");
-const [confirmpassword,setconfirmPassword]=useState<string>("");
-const [role,setRole]=useState<string>("");
-const [data,setData]=useState<string>("");
+  const navigate = useNavigate();
 
 
 
-async function register(){
+
+  async function create_account(){
     try{
-         const response = await axios.post("https://crop-ecommerce-backend.onrender.com/api/register",
-            {name,
-             email,
-             password,
-             confirmpassword,
-             role
-            },
-            {withCredentials:true},
-         )
-
-         setData(response.data);
+          const response = await axios.post("https://localhost:3000/api/register",{
+            name,
+            email,
+            password,
+            confirmpassword,
+            role
+          },
+        {
+          withCredentials:true
+        })
+        setdata(response.data)
     }
     catch(err){
-       console.log(err)
+      console.log(err)
 
     }
-}
-
-    return <>
-    
-   
-<div className="min-h-screen w-full bg-gradient-to-br from-green-700 via-green-600 to-emerald-500 flex items-center justify-center p-5">
-
-  <motion.div
-    initial={{ opacity: 0, y: 25 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.5 }}
-    className="w-full max-w-lg bg-white rounded-3xl shadow-2xl p-8 md:p-10"
-  >
-
-
-    <div className="text-center mb-8">
-      <h1 className="text-3xl font-bold text-green-800">
-        Join Soil2Sell
-      </h1>
-      <p className="text-gray-500 mt-2">
-        Create your account and grow with us.
-      </p>
+  }
+  return <>
+  <div className="min-w-full min-h-[100vh] bg-green-500 flex items-center justify-center border-2 border-green-500 shadow-2xl">
+   <div className="min-h-[70vh] w-[30vw] bg-white rounded-2xl shadow-2xl">
+    <div className="m-5">
+          <div className="text-3xl font-bold text-green-900">SOIL2SELL</div>
+           <aside className="text-2xl">from Farmers to youre doors </aside> 
+              <aside className="text-sm"> .fresh  .organic   .no pesticed  </aside>
+    </div>
+<div className="m-5 ">
+    <div className="mt-2">
+      <div>Name:</div>
+      <div><input value={name} onChange={(e)=>{setname(e.target.value)}} type="text" placeholder="Name" className=" mt-1.5 min-h-[4vh] border-2 border-green-400 shadow-2xl rounded w-full hover:border-green-700  transition-transform focus:shadow-fuchsia-400/40"/></div>
     </div>
 
+     <div className="mt-2">
+      <div>Email:</div>
+      <div><input value={email} onChange={(e)=>{setemail(e.target.value)}} type="email" placeholder="email" className="mt-1.5 min-h-[4vh] border-2 border-green-400 shadow-2xl rounded w-full hover:border-green-700  transition-transform focus:shadow-fuchsia-400/40"/></div>
+    </div>
 
-    <form className="space-y-5">
+     <div className="mt-2">
+      <div>Password:</div>
+      <div><input type="password" value={password} onChange={(e)=>{setpassword(e.target.value)}}  placeholder="password" className="mt-1.5 min-h-[4vh] border-2 border-green-400 shadow-2xl rounded w-full hover:border-green-700  transition-transform focus:shadow-fuchsia-400/40"/></div>
+    </div>
 
+     <div className="mt-2">
+      <div>confirm password:</div>
+      <div><input type="password" value={confirmpassword} onChange={(e)=>{setconfirmpassword(e.target.value)}} placeholder="password" className="mt-1.5 min-h-[4vh] border-2 border-green-400 shadow-2xl rounded w-full hover:border-green-700  transition-transform focus:shadow-fuchsia-400/40"/></div>
+    </div>
 
-      <div>
-        <label className="block text-sm font-semibold text-gray-700 mb-2">
-          Full Name
-        </label>
-        <input
-          type="text"
-          placeholder="Enter your full name"
-          className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-gray-800 outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
-        
-            value={name}
-           onChange={(e)=>{setName(e.target.value)}}
-        />
-      </div>
+     <div className="mt-2 ">
+      <div>Role:</div>
+      <div><input type="radio" value={role} checked={role==="Admin"} onChange={(e)=>{setrole(e.target.value)}}/>Admin</div>
+      <div><input type="radio" value={role} checked={role==="Farmer"} onChange={(e)=>{setrole(e.target.value)}} />Farmer</div>
+      <div><input type="radio" value={role} checked={role==="User"} onChange={(e)=>{setrole(e.target.value)}} />User</div> 
+    </div>
+  </div>  
 
+  <div className="m-5 ">
 
-      <div>
-        <label className="block text-sm font-semibold text-gray-700 mb-2">
-          Email Address
-        </label>
-        <input
-          type="email"
-          placeholder="Enter your email"
-          className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-gray-800 outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
-       
-            value={email}
-          onChange={(e)=>{setEmail(e.target.value)}}
-       />
-      </div>
+    <button type="submit" className="w-full h-[3vh] bg-green-500 rounded shadow-2xl hover:shadow-fuchsia-600 active:scale-90 transition-transform">Creat Account</button>
 
+    </div> 
 
-      <div>
-        <label className="block text-sm font-semibold text-gray-700 mb-2">
-          Password
-        </label>
-        <input
-          type="password"
-          placeholder="Create a password"
-          className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-gray-800 outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
-       
-            value={password}
-          onChange={(e)=>{setPassword(e.target.value)}}
-       />
-      </div>
-
-
-      <div>
-        <label className="block text-sm font-semibold text-gray-700 mb-2">
-          Confirm Password
-        </label>
-        <input
-          type="password"
-          placeholder="Confirm your password"
-          className="w-full rounded-xl border border-gray-300 bg-gray-50 px-4 py-3 text-gray-800 outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
-       
-                value={confirmpassword}
-              onChange={(e)=>{setconfirmPassword(e.target.value)}}
-       />
-      </div>
-
-
-      <div>
-        <label className="block text-sm font-semibold text-gray-700 mb-3">
-          I want to register as
-        </label>
-
-        <div className="grid grid-cols-3 gap-3">
-
-          {["Admin", "Farmer", "User"].map((role) => (
-            <label
-              key={role}
-              className="flex items-center justify-center gap-2 rounded-xl border border-gray-300 p-3 cursor-pointer hover:border-green-600 hover:bg-green-50 transition"
-            >
-              <input
-                type="radio"
-                name="role"
-                value={role.toLowerCase()}
-                className="accent-green-700"
-                
-               
-                onChange={(e)=>{setRole(e.target.value)}}
-              />
-              <span className="text-sm font-medium text-gray-700">
-                {role}
-              </span>
-            </label>
-          ))}
-
-        </div>
-      </div>
-
-   
-      <motion.button
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.97 }}
-        type="submit"
-        className="w-full rounded-xl bg-green-700 py-3.5 text-white font-bold text-lg shadow-lg shadow-green-700/20 hover:bg-green-800 transition"
-
-
-        onClick={register}
-      >
-        Create Account
-      </motion.button>
-
-    </form>
-
-
-    <p className="text-center text-sm text-gray-500 mt-6">
-      Already have an account?
-      <a href="/login" className="text-green-700 font-semibold ml-1 hover:underline">
-        Login
-      </a>
-    </p>
-
-    <div>{data}</div>
-
-  </motion.div>
+<div>
+  <div className="m-5">
+  <label>already have an account, </label> <label className="text-green-700" onClick={()=>{navigate("/login")}}>click here to login!</label>
+  </div>
 </div>
 
-    
-    </>
-}
+<div>{data}</div>
 
-export default Register;
+</div>
+  </div>
+  </>
+}
+export default Register
