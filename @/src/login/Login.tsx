@@ -5,11 +5,16 @@ import {useState} from "react"
 function Login (){
 const [email,setemail]=useState<string>("");
 const [password,setpassword]=useState<string>("");
+const [data,setdata]=useState<string>("");
 
 async function login(){
     try{
-       const response = await axios.post("")
+       const response = await axios.post("",{
+
+       })
+        setdata(response.data)
     }
+    
     catch(err){
         console.log(err)
     }
@@ -43,8 +48,11 @@ return <>
         <div className="mt-5 min-h-[3vh] w-full bg-green-500 rounded flex items-center justify-center shadow-2xl active:scale-90 hover:shadow-fuchsia-400">
             <button type="submit" onClick={login}> Login</button>
         </div>
+
+        <div>{data}</div>
     </div>
      </div>
+
     
 </div>
 
