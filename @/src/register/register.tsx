@@ -67,9 +67,9 @@ function Register(){
 
      <div className="mt-2 ">
       <div>Role:</div>
-      <div><input type="radio" value="Admin" checked={role==="Admin"} onChange={(e)=>{setrole(e.target.value)}}/>Admin</div>
-      <div><input type="radio" value="Farmer" checked={role==="Farmer"} onChange={(e)=>{setrole(e.target.value)}} />Farmer</div>
-      <div><input type="radio" value="User" checked={role==="User"} onChange={(e)=>{setrole(e.target.value)}} />User</div> 
+      <div><input type="radio" name="role" value="Admin" checked={role==="Admin"} onChange={(e)=>{setrole(e.target.value)}}/>Admin</div>
+      <div><input type="radio" name="role" value="Farmer" checked={role==="Farmer"} onChange={(e)=>{setrole(e.target.value)}} />Farmer</div>
+      <div><input type="radio" name="role" value="User" checked={role==="User"} onChange={(e)=>{setrole(e.target.value)}} />User</div> 
     </div>
   </div>  
 
