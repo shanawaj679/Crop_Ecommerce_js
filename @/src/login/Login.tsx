@@ -20,7 +20,7 @@ async function login(){
     })
         setdata(response.data.message)
         if (response.status === 200) {
-      navigate("/landing");
+      navigate("/");
     }
     }
     

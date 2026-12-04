@@ -30,6 +30,9 @@ function Register(){
           withCredentials:true
         })
         setdata(response.data.message)
+         if (response.status === 200) {
+      navigate("/");
+    }
     }
     catch(err){
       console.log(err)
