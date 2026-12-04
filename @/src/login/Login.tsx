@@ -18,7 +18,7 @@ async function login(){
     {
         withCredentials:true
     })
-        setdata(response.data)
+        setdata(response.data.message)
         if (response.status === 200) {
       navigate("/landing");
     }
