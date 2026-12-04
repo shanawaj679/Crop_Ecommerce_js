@@ -1,5 +1,6 @@
 import axios from "axios"
 import {useState} from "react"
+import { useNavigate } from "react-router-dom";
  
 
 function Login (){
@@ -7,18 +8,28 @@ const [email,setemail]=useState<string>("");
 const [password,setpassword]=useState<string>("");
 const [data,setdata]=useState<string>("");
 
+const navigate = useNavigate();
 async function login(){
     try{
-       const response = await axios.post("",{
-
-       })
+       const response = await axios.post("https://crop-ecommerce-backend.onrender.com/api/login",{
+        email,
+        password
+       },
+    {
+        withCredentials:true
+    })
         setdata(response.data)
+        if (response.status === 200) {
+      navigate("/landing");
+    }
     }
     
     catch(err){
         console.log(err)
+        
     }
 }
+
 
 return <>
 <div className="bg-green-500 w-full min-h-[100vh] flex items-center justify-center">
