@@ -18,6 +18,7 @@ function Register(){
 
   async function create_account(){
     try{
+      console.log(name,email,password,confirmpassword,role);
           const response = await axios.post("https://crop-ecommerce-backend.onrender.com/api/register",{
             name,
             email,
