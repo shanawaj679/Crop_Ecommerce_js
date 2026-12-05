@@ -1,0 +1,127 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" width="500" height="400">
+  <defs>
+    <radialGradient id="potato" cx="38%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#e8c58b"/>
+      <stop offset="35%" stop-color="#bd874c"/>
+      <stop offset="70%" stop-color="#956033"/>
+      <stop offset="100%" stop-color="#654021"/>
+    </radialGradient>
+
+    <radialGradient id="light" cx="35%" cy="25%" r="65%">
+      <stop offset="0%" stop-color="#fff0c8" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#fff0c8" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+
+    <filter id="texture">
+      <feTurbulence type="fractalNoise" baseFrequency=".075" numOctaves="3" seed="8"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 .22"/>
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" mode="multiply"/>
+    </filter>
+
+    <clipPath id="potatoClip">
+      <path d="M80 208 C65 166 103 111 155 93 C211 70 257 81 303 69 C355 56 411 94 422 145 C438 193 408 250 374 282 C337 321 271 326 211 315 C149 326 101 285 80 245 C72 232 74 218 80 208Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="250" cy="321" rx="160" ry="25" fill="#402b18" opacity=".25" filter="url(#shadow)"/>
+
+  <!-- Main potato -->
+  <path d="M80 208 C65 166 103 111 155 93 C211 70 257 81 303 69 C355 56 411 94 422 145 C438 193 408 250 374 282 C337 321 271 326 211 315 C149 326 101 285 80 245 C72 232 74 218 80 208Z"
+        fill="url(#potato)" stroke="#76502d" stroke-width="3"/>
+
+  <!-- Skin texture -->
+  <g clip-path="url(#potatoClip)">
+    <rect x="65" y="60" width="380" height="275" fill="url(#light)"/>
+    <rect x="65" y="60" width="380" height="275" fill="#a87943" opacity=".15" filter="url(#texture)"/>
+
+    <!-- Natural brown spots -->
+    <g fill="#684326" opacity=".55">
+      <ellipse cx="132" cy="150" rx="8" ry="4" transform="rotate(-25 132 150)"/>
+      <ellipse cx="178" cy="105" rx="5" ry="3"/>
+      <ellipse cx="223" cy="133" rx="7" ry="3" transform="rotate(20 223 133)"/>
+      <ellipse cx="296" cy="96" rx="6" ry="3"/>
+      <ellipse cx="366" cy="129" rx="9" ry="4" transform="rotate(30 366 129)"/>
+      <ellipse cx="392" cy="191" rx="6" ry="3"/>
+      <ellipse cx="338" cy="250" rx="9" ry="4"/>
+      <ellipse cx="264" cy="286" rx="6" ry="3"/>
+      <ellipse cx="156" cy="266" rx="8" ry="4"/>
+      <ellipse cx="108" cy="217" rx="5" ry="3"/>
+      <ellipse cx="207" cy="228" rx="5" ry="3"/>
+      <ellipse cx="300" cy="178" rx="4" ry="3"/>
+    </g>
+
+    <!-- Potato eyes -->
+    <g>
+      <g transform="translate(137 190) rotate(-20)">
+        <ellipse rx="10" ry="6" fill="#684025"/>
+        <ellipse rx="5" ry="2.5" fill="#382619"/>
+        <ellipse cx="-2" cy="-2" rx="3" ry="1.5" fill="#d4a66c" opacity=".7"/>
+      </g>
+      <g transform="translate(206 111) rotate(15)">
+        <ellipse rx="8" ry="5" fill="#70462a"/>
+        <ellipse rx="4" ry="2" fill="#382419"/>
+      </g>
+      <g transform="translate(280 151) rotate(-10)">
+        <ellipse rx="11" ry="6" fill="#704328"/>
+        <ellipse rx="5" ry="2.5" fill="#392519"/>
+        <ellipse cx="2" cy="-2" rx="3" ry="1.5" fill="#d5a66d"/>
+      </g>
+      <g transform="translate(365 178) rotate(20)">
+        <ellipse rx="9" ry="5" fill="#674127"/>
+        <ellipse rx="4" ry="2.5" fill="#38251b"/>
+      </g>
+      <g transform="translate(327 263) rotate(-15)">
+        <ellipse rx="10" ry="6" fill="#674127"/>
+        <ellipse rx="5" ry="2.5" fill="#38251b"/>
+      </g>
+      <g transform="translate(185 278) rotate(10)">
+        <ellipse rx="8" ry="5" fill="#674127"/>
+        <ellipse rx="4" ry="2" fill="#38251b"/>
+      </g>
+      <g transform="translate(397 235)">
+        <ellipse rx="6" ry="4" fill="#70472d"/>
+        <ellipse rx="3" ry="2" fill="#38251b"/>
+      </g>
+    </g>
+
+    <!-- Tiny skin pores -->
+    <g fill="#f0d09b" opacity=".65">
+      <circle cx="112" cy="179" r="2"/>
+      <circle cx="165" cy="135" r="1.5"/>
+      <circle cx="243" cy="99" r="2"/>
+      <circle cx="317" cy="115" r="1.5"/>
+      <circle cx="383" cy="153" r="2"/>
+      <circle cx="348" cy="215" r="1.5"/>
+      <circle cx="279" cy="245" r="2"/>
+      <circle cx="224" cy="295" r="1.5"/>
+      <circle cx="130" cy="244" r="2"/>
+      <circle cx="188" cy="201" r="1.5"/>
+      <circle cx="301" cy="197" r="1.5"/>
+      <circle cx="372" cy="276" r="2"/>
+    </g>
+
+    <!-- Fine natural creases -->
+    <g fill="none" stroke="#57381f" stroke-width="2" opacity=".3">
+      <path d="M100 168 Q115 158 124 164"/>
+      <path d="M238 87 Q250 94 261 87"/>
+      <path d="M384 211 Q394 218 397 227"/>
+      <path d="M156 291 Q168 283 176 289"/>
+      <path d="M313 291 Q327 279 337 283"/>
+    </g>
+  </g>
+
+  <!-- Soft surface highlight -->
+  <path d="M105 180 Q125 115 195 103 Q238 91 266 98"
+        fill="none" stroke="#f8ddb0" stroke-width="7"
+        opacity=".18" stroke-linecap="round"/>
+
+</svg>
